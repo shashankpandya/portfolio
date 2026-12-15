@@ -12,9 +12,6 @@ const Footer = () => {
       ${isDark ? "bg-ink-950 border-accent-400/20 text-paper-100/60" : "bg-paper-50 border-ink-950/15 text-ink-900/60"}`}
     >
       <div className="max-w-screen-lg mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-        <p className="font-mono text-xs">
-          © {new Date().getFullYear()} Shashank Pandya. Built from scratch, shipped with React.
-        </p>
         <div className="flex items-center gap-5">
           <a
             href="https://github.com/shashankpandya"
