@@ -5,7 +5,26 @@ import { useReveal } from "../hooks/useReveal";
 
 // Written in my own words from what each role actually involved — not
 // lifted from the CV. Stats are the receipts; the line above is the story.
+// Roles without honest numbers list their stack instead of a stat.
 const roles = [
+  {
+    title: "Co-Founder & Technical Lead",
+    org: "VoidLoop · Layer0",
+    period: "May 2026 — Present",
+    color: "role-software",
+    summary:
+      "We're building Layer0, a 3D product platform that uses Trellis-based generation. I lead the engineering: the storefront from catalogue search to checkout, and the commerce backend behind its products, requests, pricing and orders.",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "ImageKit"],
+  },
+  {
+    title: "Software Engineer Intern",
+    org: "Konnect, South Korea",
+    period: "Aug 2026",
+    color: "role-software",
+    summary:
+      "Turned Figma designs into responsive, reusable interfaces across onboarding, search and discovery. I helped shape the app's navigation, and built the \"List Your Business\" flow along with API-driven results, recommendations and filters.",
+    stack: ["Figma to UI", "Reusable components", "API integration"],
+  },
   {
     title: "Blockchain Advisor",
     org: "KodeinKGP, IIT Kharagpur",
@@ -14,21 +33,22 @@ const roles = [
     summary:
       "I am part of IIT Kharagpur's KodeinKGP society - deciding what we teach, and building the events that get people to show up for it.",
     stats: [
-      { value: "50+", label: "members led" },
+      { value: "70+", label: "member community" },
+      { value: "45+", label: "freshers mentored" },
       { value: "150+", label: "at GMUN Web3.0 workshop" },
       { value: "30k+", label: "reach, Tech Triad Hackathon" },
     ],
   },
   {
-    title: "Web Development & Deployment Intern",
+    title: "Full-Stack Web Engineering Intern",
     org: "SRIC, IIT Kharagpur",
     period: "Jun 2026 — Jul 2026",
     color: "role-software",
     summary:
-      "A faculty member needed a web app taken from a local build to something that actually stays up. I owned that end to end deployment, hosting, and the repo.",
+      "Built an academic consultancy platform in Next.js and took it all the way to production: Cloudflare caching and security in front, a scheduled job keeping the data fresh, and the SEO and analytics groundwork so people can actually find it.",
     stats: [
-      { value: "1", label: "production app shipped" },
-      { value: "100%", label: "of the deploy pipeline, owned solo" },
+      { value: "1", label: "production platform shipped" },
+      { value: "Daily", label: "automated data sync" },
     ],
   },
   {
@@ -39,7 +59,7 @@ const roles = [
     summary:
       "Part of the 5-person team that built the registration platform for IIT Kharagpur's official fest, then spent the rest of the year making sure people actually knew about it.",
     stats: [
-      { value: "1000s", label: "of registrations processed" },
+      { value: "900+", label: "participants on the portal" },
       { value: "4+", label: "outreach drives led" },
       { value: "+25%", label: "lift in participation" },
     ],
@@ -61,13 +81,13 @@ const textClass = {
 const achievements = [
   {
     label: "CodeChef",
-    value: "3★ · peak 1709",
-    detail: "Top 1.5% globally, Starters 191",
+    value: "3★ · 1709",
+    detail: "Peak rating. 296th of 16,000+ in Starters 191, top 1.5% globally",
   },
   {
     label: "Codeforces",
-    value: "Pupil · peak 1395",
-    detail: "handle: pandyashashank1",
+    value: "Specialist · 1532",
+    detail: "Peak rating. 341st in Educational Round 194, 500+ problems solved",
   },
   {
     label: "CodeNite 2025",
@@ -111,7 +131,16 @@ const RoleCard = ({ role, isDark }) => {
       </div>
 
       <div className="flex sm:flex-col gap-4 sm:gap-3 sm:w-40 sm:shrink-0 flex-wrap">
-        {role.stats.map((s) => (
+        {role.stack && (
+          <ul
+            className={`flex sm:flex-col flex-wrap gap-x-4 gap-y-1.5 font-mono text-xs ${textClass[role.color]}`}
+          >
+            {role.stack.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        )}
+        {role.stats?.map((s) => (
           <div key={s.label}>
             <p
               className={`font-display text-2xl font-semibold ${textClass[role.color]}`}
@@ -162,16 +191,16 @@ const Experience = () => {
               leader like an old program listing, then the number. Two
               columns at desktop width so it actually fills the section. */}
           <div
-            className={`relative border-y border-dashed py-1 px-1 grid sm:grid-cols-2 sm:gap-x-12
+            className={`relative border-y border-dashed py-1 px-1 grid lg:grid-cols-2 lg:gap-x-12
             ${isDark ? "border-paper-100/25" : "border-ink-950/25"}`}
           >
             {achievements.map((a, i) => (
               <div
                 key={a.label}
                 className={`py-5
-                ${i > 0 ? `border-t border-dashed sm:border-t-0 ${isDark ? "border-paper-100/10" : "border-ink-950/10"}` : ""}
-                ${i >= 2 ? `sm:border-t sm:border-dashed ${isDark ? "sm:border-paper-100/10" : "sm:border-ink-950/10"}` : ""}
-                ${i % 2 === 1 ? `sm:border-l sm:border-dashed sm:pl-12 ${isDark ? "sm:border-paper-100/10" : "sm:border-ink-950/10"}` : ""}`}
+                ${i > 0 ? `border-t border-dashed lg:border-t-0 ${isDark ? "border-paper-100/10" : "border-ink-950/10"}` : ""}
+                ${i >= 2 ? `lg:border-t lg:border-dashed ${isDark ? "lg:border-paper-100/10" : "lg:border-ink-950/10"}` : ""}
+                ${i % 2 === 1 ? `lg:border-l lg:border-dashed lg:pl-12 ${isDark ? "lg:border-paper-100/10" : "lg:border-ink-950/10"}` : ""}`}
               >
                 <div className="flex items-baseline gap-2">
                   <span className={`font-mono text-base ${isDark ? "text-paper-100/70" : "text-ink-900/70"}`}>
@@ -181,7 +210,7 @@ const Experience = () => {
                     className={`flex-1 border-b border-dotted mb-1.5 ${isDark ? "border-paper-100/25" : "border-ink-950/30"}`}
                   />
                   <span
-                    className={`font-display text-3xl font-semibold whitespace-nowrap ${isDark ? "text-accent-400" : "text-accent-600"}`}
+                    className={`font-display text-2xl sm:text-3xl font-semibold whitespace-nowrap ${isDark ? "text-accent-400" : "text-accent-600"}`}
                   >
                     {a.value}
                   </span>

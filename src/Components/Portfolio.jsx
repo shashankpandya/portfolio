@@ -16,10 +16,21 @@ const categories = [
       {
         name: "Aira",
         tagline: "AI Multilingual Interview Coach",
-        desc: "Voice-first interview coach built for the AI for Bharat Hackathon (AWS) — real-time RAG evaluation of candidate answers, an automated resume scan, a live confidence meter, and Hinglish code-switching recognition for bilingual candidates.",
-        tech: ["RAG", "Agentic Workflows", "AWS Lambda", "Hinglish NLP"],
+        desc: "A voice-first interview coach that lives in WhatsApp, built for the AI for Bharat Hackathon (AWS). Send a voice note in English, Hindi or Hinglish; it transcribes and evaluates the answer, asks the next question and replies with spoken feedback, all on an event-driven serverless backend.",
+        tech: ["AWS Lambda", "EventBridge", "DynamoDB", "Gemini", "WhatsApp API"],
         img: "/projects/Aira.png",
         code: GH("Aira"),
+        featured: true,
+      },
+      {
+        name: "Meridian",
+        tagline: "Pharmaceutical Knowledge Assistant",
+        desc: "Built for the Economic Times AI Hackathon. It ingests manufacturing records as PDF, TXT, CSV or PNG, maps how materials, equipment, operators, SOPs and process steps relate, and answers questions with Gemini grounded in the evidence it retrieved.",
+        tech: ["RAG", "Gemini", "ChromaDB", "Sentence Transformers", "Streamlit"],
+        figures: [
+          { value: "17", label: "documents ingested" },
+          { value: "322", label: "context-aware chunks" },
+        ],
         featured: true,
       },
       {
@@ -55,7 +66,6 @@ const categories = [
         desc: "Give it a goal in plain language and it drives the browser itself — searching, filling out forms, clicking through a task queue — with a live debug view of every step it takes.",
         tech: ["Python", "LLM Agent", "Browser Automation"],
         img: "/projects/Autonomus AI-Browser-agent.png",
-        code: GH("AI-browser-agent"),
       },
     ],
   },
@@ -66,10 +76,10 @@ const categories = [
     blurb: "Smart contracts and the dashboards that talk to them.",
     projects: [
       {
-        name: "Crypto Portfolio",
-        tagline: "Web3 Asset Dashboard",
-        desc: "A full-stack dashboard for tracking token balances, allowances and on-chain transfers, backed by a Solidity ERC-20 contract, ethers.js/MetaMask authentication, and a fallback-aware backend that stays usable if the RPC layer fails.",
-        tech: ["React", "Node.js", "ethers.js", "Solidity"],
+        name: "Cryptofolio",
+        tagline: "Crypto Portfolio Tracker & Web3 App",
+        desc: "Real-time crypto markets, charts and wallet watchlists alongside on-chain ERC-20 transfers and allowances signed through MetaMask. An Alchemy and MongoDB indexer turns contract events into transaction history, with JSON fallbacks so it stays usable when a service fails.",
+        tech: ["React", "Express", "ethers.js", "Solidity", "MongoDB"],
         img: "/projects/cryptofolio.png",
         code: GH("Crypto_Portfolio"),
         demo: "https://cryptofolio-web3.netlify.app/",
@@ -94,10 +104,10 @@ const categories = [
       {
         name: "Cash Flow Minimizer",
         tagline: "Graph-Based Settlement Engine",
-        desc: "A C++ system that models transactions as a directed graph and applies a greedy strategy to match top creditors with top debtors, cutting settlement transaction count by roughly 40% while handling cross-bank mismatches through an intermediary fallback.",
+        desc: "A C++ system that models transactions as a weighted graph and applies a greedy strategy to match top creditors with top debtors, cutting settlement transaction count by roughly 40% while handling cross-bank mismatches through an intermediary fallback.",
         tech: ["C++", "Graph Theory", "STL"],
         img: "/projects/cpp-project.png",
-        code: GH("cpp-project"),
+        code: GH("Cash-Flow-Minimiser"),
         featured: true,
       },
       {
@@ -171,10 +181,19 @@ const ProjectCard = ({ project, color, isDark }) => {
           </div>
         ) : (
           <div
-            className={`flex items-center justify-center font-mono text-xs aspect-[4/3]
-            ${isDark ? "bg-ink-950/60 text-paper-100/40" : "bg-paper-100/60 text-ink-900/40"}`}
+            className={`flex items-center justify-center gap-10 px-6 py-12 ${project.featured ? "md:w-1/2" : "aspect-[4/3]"}
+            ${isDark ? "bg-ink-950/60" : "bg-paper-50"}`}
           >
-            C++ console app — no screenshot
+            {project.figures?.map((f) => (
+              <div key={f.label}>
+                <p className={`font-display text-5xl lg:text-6xl font-semibold ${s.text}`}>
+                  {f.value}
+                </p>
+                <p className={`font-mono text-xs mt-2 ${isDark ? "text-paper-100/55" : "text-ink-900/55"}`}>
+                  {f.label}
+                </p>
+              </div>
+            ))}
           </div>
         )}
 
@@ -199,30 +218,34 @@ const ProjectCard = ({ project, color, isDark }) => {
             {project.tech.join("  ·  ")}
           </p>
 
-          <div
-            className={`flex items-center gap-4 mt-5 pt-4 border-t ${isDark ? "border-paper-100/10" : "border-ink-950/10"}`}
-          >
-            {project.demo && (
-              <a
-                href={project.demo}
-                target="_blank"
-                rel="noreferrer"
-                className={`inline-flex items-center gap-1.5 font-mono text-xs
-                ${isDark ? "text-paper-50 hover:text-accent-400" : "text-ink-950 hover:text-accent-600"}`}
-              >
-                <FaExternalLinkAlt size={11} /> Live demo
-              </a>
-            )}
-            <a
-              href={project.code}
-              target="_blank"
-              rel="noreferrer"
-              className={`inline-flex items-center gap-1.5 font-mono text-xs
-              ${isDark ? "text-paper-50 hover:text-accent-400" : "text-ink-950 hover:text-accent-600"}`}
+          {(project.demo || project.code) && (
+            <div
+              className={`flex items-center gap-4 mt-5 pt-4 border-t ${isDark ? "border-paper-100/10" : "border-ink-950/10"}`}
             >
-              <FaGithub size={13} /> Code
-            </a>
-          </div>
+              {project.demo && (
+                <a
+                  href={project.demo}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`inline-flex items-center gap-1.5 font-mono text-xs
+                  ${isDark ? "text-paper-50 hover:text-accent-400" : "text-ink-950 hover:text-accent-600"}`}
+                >
+                  <FaExternalLinkAlt size={11} /> Live demo
+                </a>
+              )}
+              {project.code && (
+                <a
+                  href={project.code}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`inline-flex items-center gap-1.5 font-mono text-xs
+                  ${isDark ? "text-paper-50 hover:text-accent-400" : "text-ink-950 hover:text-accent-600"}`}
+                >
+                  <FaGithub size={13} /> Code
+                </a>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -274,7 +297,7 @@ const Portfolio = () => {
         <SectionHeader
           eyebrow="Selected Work"
           title="Work"
-          note="Twelve builds across the three things I actually spend my time on."
+          note="Thirteen builds across the three things I actually spend my time on."
         />
 
         <p className={`font-mono text-sm mb-14 ${isDark ? "text-paper-100/50" : "text-ink-900/50"}`}>

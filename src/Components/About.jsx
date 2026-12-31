@@ -20,22 +20,32 @@ const skills = [
   {
     group: "Full-Stack",
     color: "role-software",
-    items: ["React.js", "Next.js", "Node.js", "Express", "MongoDB", "Tailwind CSS", "REST APIs", "Git/GitHub"],
+    items: ["React", "Next.js", "Node.js", "Express", "Flask", "Tailwind CSS", "REST APIs", "Git", "Postman"],
   },
   {
     group: "Blockchain & Web3",
     color: "role-chain",
-    items: ["Solidity", "Smart Contracts", "EVM", "ERC-20", "Web3.js", "ethers.js", "MetaMask", "Hardhat", "Sepolia Testnet"],
+    items: ["Solidity", "Smart Contracts", "EVM", "ERC-20", "Web3.js", "ethers.js", "MetaMask", "Hardhat", "Alchemy"],
   },
   {
     group: "AI / ML",
     color: "role-ai",
-    items: ["RAG", "LLM Agents", "Agentic Workflows", "AWS Lambda", "Prompt Engineering"],
+    items: ["RAG", "Generative AI", "LLM Agents", "LangChain", "ChromaDB", "Prompt Engineering", "Pandas", "NumPy"],
+  },
+  {
+    group: "Databases & Cloud",
+    color: null,
+    items: ["AWS (EC2, ECS, Lambda, S3, DynamoDB)", "PostgreSQL", "MongoDB", "Supabase", "Docker", "Jenkins", "CI/CD"],
   },
   {
     group: "Languages",
     color: null,
-    items: ["Python", "C++", "C", "JavaScript", "SQL", "HTML/CSS"],
+    items: ["C++", "C", "JavaScript", "TypeScript", "Python", "SQL", "HTML/CSS"],
+  },
+  {
+    group: "Fundamentals",
+    color: null,
+    items: ["Data Structures & Algorithms", "OOP", "DBMS", "Computer Networks"],
   },
 ];
 
@@ -82,13 +92,19 @@ const About = () => {
               I reach for depends entirely on what the problem actually needs.
             </p>
             <p className={`text-lg leading-relaxed ${isDark ? "text-paper-100/80" : "text-ink-900/80"}`}>
-              As Blockchain Advisor at{" "}
+              Right now I'm co-founder and technical lead at{" "}
+              <span className={isDark ? "text-role-software" : "text-role-software-deep"}>VoidLoop</span>,
+              where we're building Layer0, a 3D product platform with its own
+              storefront. In 2026 I also interned with Konnect, a South Korean
+              company, and with SRIC at IIT Kharagpur, where I took a
+              consultancy platform from build to production.
+            </p>
+            <p className={`text-lg leading-relaxed ${isDark ? "text-paper-100/80" : "text-ink-900/80"}`}>
+              On campus, I'm Blockchain Advisor at{" "}
               <span className={isDark ? "text-role-chain" : "text-role-chain-deep"}>KodeinKGP</span>,
-              I set technical direction for a 50+ member community and run
-              workshops on smart contracts and Web3 fundamentals. I also spent
-              a year on the web team behind Megalith, IIT Kharagpur's official
-              fest, and interned with SRIC deploying and maintaining a
-              production web app end to end.
+              a 70+ member community where I mentor freshers and run workshops
+              and hackathons. I also spent a year on the web team behind
+              Megalith, one of IIT Kharagpur's fests.
             </p>
 
             <div className="pt-4 space-y-4">

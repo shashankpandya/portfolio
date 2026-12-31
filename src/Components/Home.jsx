@@ -45,6 +45,8 @@ const Home = () => {
             className={`font-body text-base mt-3 max-w-md leading-relaxed
             ${isDark ? "text-paper-100/60" : "text-ink-900/60"}`}
           >
+            Co-founder and technical lead at{" "}
+            <span className={isDark ? "text-role-software" : "text-role-software-deep"}>VoidLoop</span>.
             Blockchain Advisor at{" "}
             <span className={isDark ? "text-role-chain" : "text-role-chain-deep"}>KodeinKGP</span>,
             IIT Kharagpur.

@@ -1,5 +1,6 @@
 import React from "react";
 import { HiOutlineMail, HiOutlinePhone } from "react-icons/hi";
+import { BsFillPersonLinesFill } from "react-icons/bs";
 import { useTheme } from "../context/ThemeContext";
 import SectionHeader from "./SectionHeader";
 
@@ -38,6 +39,14 @@ const Contacts = () => {
               ${isDark ? "text-paper-100/80 hover:text-accent-400" : "text-ink-900/80 hover:text-accent-600"}`}
             >
               <HiOutlinePhone size={18} /> +91 63549 32966
+            </a>
+            <a
+              href="/CV_Shashank_Pandya.pdf"
+              download
+              className={`flex items-center gap-3 font-mono text-sm
+              ${isDark ? "text-paper-100/80 hover:text-accent-400" : "text-ink-900/80 hover:text-accent-600"}`}
+            >
+              <BsFillPersonLinesFill size={18} /> Download resume
             </a>
           </div>
 
