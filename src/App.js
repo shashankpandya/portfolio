@@ -15,8 +15,8 @@ function App() {
       <Home />
       <SocialLinks />
       <About />
-      <Portfolio />
       <Experience />
+      <Portfolio />
       <Contacts />
       <Footer />
     </ThemeProvider>

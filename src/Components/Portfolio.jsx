@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
 import { Link } from "react-scroll";
 import { useTheme } from "../context/ThemeContext";
@@ -134,6 +134,7 @@ const categories = [
         img: "/projects/bookstore-app.webp",
         code: GH("Web_Task_1.github.io"),
         demo: "https://shashankpandya.github.io/Web_Task_1.github.io/",
+        earlier: true,
       },
       {
         name: "Heaven Restaurant",
@@ -143,6 +144,7 @@ const categories = [
         img: "/projects/heaven-restaurant.webp",
         code: GH("Web_Task_2"),
         demo: "https://shashankpandya.github.io/Web_Task_2/",
+        earlier: true,
       },
     ],
   },
@@ -239,6 +241,10 @@ const ProjectCard = ({ project, color, isDark }) => {
 const CategoryBlock = ({ cat, isDark }) => {
   const s = styles[cat.color];
   const headerRef = useReveal();
+  // Early practice builds stay one click away so the stronger work leads
+  const [showEarlier, setShowEarlier] = useState(false);
+  const earlierCount = cat.projects.filter((p) => p.earlier).length;
+  const visible = cat.projects.filter((p) => showEarlier || !p.earlier);
   return (
     <div id={`work-${cat.id}`} className="scroll-mt-20 mb-16 last:mb-0">
       <div
@@ -255,7 +261,7 @@ const CategoryBlock = ({ cat, isDark }) => {
         </span>
       </div>
       <div className="grid md:grid-cols-2 gap-5">
-        {cat.projects.map((p) => (
+        {visible.map((p) => (
           <ProjectCard
             key={p.name}
             project={p}
@@ -264,6 +270,16 @@ const CategoryBlock = ({ cat, isDark }) => {
           />
         ))}
       </div>
+      {earlierCount > 0 && (
+        <button
+          type="button"
+          onClick={() => setShowEarlier((v) => !v)}
+          aria-expanded={showEarlier}
+          className={`mt-6 font-mono text-sm underline underline-offset-4 decoration-1 ${s.text}`}
+        >
+          {showEarlier ? "Hide earlier builds" : `Show ${earlierCount} earlier builds`}
+        </button>
+      )}
     </div>
   );
 };
@@ -275,7 +291,7 @@ const Portfolio = () => {
     <div
       name="portfolio"
       className={`w-full min-h-screen transition-colors duration-500
-      ${isDark ? "bg-ink-900 text-paper-50" : "bg-paper-100 text-ink-950"}`}
+      ${isDark ? "bg-ink-950 text-paper-50" : "bg-paper-50 text-ink-950"}`}
     >
       <div className="max-w-screen-lg mx-auto px-4 sm:px-6 py-20">
         <SectionHeader

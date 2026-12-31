@@ -10,8 +10,8 @@ const NavBar = () => {
   const links = [
     { link: "home", label: "Home" },
     { link: "about", label: "About" },
-    { link: "portfolio", label: "Work" },
     { link: "experience", label: "Experience" },
+    { link: "portfolio", label: "Work" },
     { link: "contact", label: "Contact" },
   ];
 

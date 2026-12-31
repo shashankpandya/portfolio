@@ -27,6 +27,18 @@ const roles = [
     stack: ["Figma to UI", "Reusable components", "API integration"],
   },
   {
+    title: "Full-Stack Web Engineering Intern",
+    org: "SRIC, IIT Kharagpur",
+    period: "Jun 2026 — Jul 2026",
+    color: "role-software",
+    summary:
+      "Built an academic consultancy platform in Next.js and took it all the way to production: Cloudflare caching and security in front, a scheduled job keeping the data fresh, and the SEO and analytics groundwork so people can actually find it.",
+    stats: [
+      { value: "1", label: "production platform shipped" },
+      { value: "Daily", label: "automated data sync" },
+    ],
+  },
+  {
     title: "Blockchain Advisor",
     org: "KodeinKGP, IIT Kharagpur",
     period: "Aug 2023 — Present",
@@ -38,18 +50,6 @@ const roles = [
       { value: "45+", label: "freshers mentored" },
       { value: "150+", label: "at GMUN Web3.0 workshop" },
       { value: "30k+", label: "reach, Tech Triad Hackathon" },
-    ],
-  },
-  {
-    title: "Full-Stack Web Engineering Intern",
-    org: "SRIC, IIT Kharagpur",
-    period: "Jun 2026 — Jul 2026",
-    color: "role-software",
-    summary:
-      "Built an academic consultancy platform in Next.js and took it all the way to production: Cloudflare caching and security in front, a scheduled job keeping the data fresh, and the SEO and analytics groundwork so people can actually find it.",
-    stats: [
-      { value: "1", label: "production platform shipped" },
-      { value: "Daily", label: "automated data sync" },
     ],
   },
   {
@@ -178,7 +178,7 @@ const Experience = () => {
     <div
       name="experience"
       className={`w-full min-h-screen transition-colors duration-500
-      ${isDark ? "bg-ink-950 text-paper-50" : "bg-paper-50 text-ink-950"}`}
+      ${isDark ? "bg-ink-900 text-paper-50" : "bg-paper-100 text-ink-950"}`}
     >
       <div className="max-w-screen-lg mx-auto px-4 sm:px-6 py-20">
         <SectionHeader

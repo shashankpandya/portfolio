@@ -17,7 +17,7 @@ const Home = () => {
         aria-hidden="true"
       />
 
-      <div className="relative max-w-screen-lg mx-auto px-4 sm:px-6 flex flex-col-reverse md:flex-row items-center gap-14 md:gap-10 min-h-[calc(100vh-4rem)] py-16">
+      <div className="relative max-w-screen-lg mx-auto px-4 sm:px-6 flex flex-col-reverse md:flex-row items-center gap-8 md:gap-10 min-h-[calc(100vh-4rem)] py-10 md:py-16">
         <div className="flex-1 flex flex-col justify-center">
           <h1
             className={`font-display text-4xl sm:text-6xl font-semibold leading-[1.05] tracking-tight
@@ -59,7 +59,15 @@ const Home = () => {
             IIT Kharagpur.
           </p>
 
-          <div className="mt-8 flex items-center gap-8">
+          <p
+            className={`font-mono text-xs mt-5 max-w-md leading-relaxed
+            ${isDark ? "text-paper-100/60" : "text-ink-900/70"}`}
+          >
+            Interned at Konnect and SRIC · Codeforces Specialist (1532) ·
+            CodeChef 3★ (1709) · Graduating 2027
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5">
             <Link
               to="portfolio"
               smooth
@@ -72,6 +80,15 @@ const Home = () => {
               View the work
               <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
             </Link>
+
+            <a
+              href="/CV_Shashank_Pandya.pdf"
+              download
+              className={`font-mono text-sm tracking-wide underline underline-offset-4 decoration-1
+              ${isDark ? "text-paper-50 hover:text-accent-400" : "text-ink-950 hover:text-accent-600"}`}
+            >
+              Resume
+            </a>
 
             <Link
               to="contact"
@@ -97,7 +114,7 @@ const Home = () => {
         </div>
 
         <div className="flex-1 flex flex-col items-center gap-5 w-full">
-          <div className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-72 md:h-72 lg:w-80 lg:h-80">
+          <div className="relative w-40 h-40 sm:w-56 sm:h-56 md:w-72 md:h-72 lg:w-80 lg:h-80">
             <div
               className="absolute -inset-6 rounded-full blur-2xl opacity-20 pointer-events-none"
               style={{ background: "radial-gradient(circle, #9b87f5, transparent 70%)" }}
