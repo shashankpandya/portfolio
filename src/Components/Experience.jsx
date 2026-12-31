@@ -9,12 +9,12 @@ import { useReveal } from "../hooks/useReveal";
 const roles = [
   {
     title: "Co-Founder & Technical Lead",
-    org: "VoidLoop · Layer0",
+    org: "VoidLoop Robotics · Layer0",
     url: "https://voidloop.in/",
     period: "May 2026 — Present",
     color: "role-software",
     summary:
-      "We're building Layer0, a 3D product platform that uses Trellis-based generation. I lead the engineering: the storefront from catalogue search to checkout, and the commerce backend behind its products, requests, pricing and orders.",
+      "At VoidLoop Robotics we take on real-world engineering challenges: designing custom automation, re-engineering costly technology and turning ideas into reality. We work with partners across the stack, from intelligent control software and IoT systems to fully realised hardware. In parallel, we love building fun things that bring out the kid inside us. One of them is Layer0, a 3D product platform with Trellis-based generation, where I lead the software from storefront to commerce backend.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "ImageKit"],
   },
   {

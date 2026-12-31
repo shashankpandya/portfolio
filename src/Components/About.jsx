@@ -101,8 +101,8 @@ const About = () => {
             >
               VoidLoop
             </a>,
-              where we're building Layer0, a 3D product platform with its own
-              storefront. In 2026 I also interned with Konnect, a South Korean
+              a robotics company building custom automation, IoT systems and
+              hardware, along with Layer0, our 3D product platform. In 2026 I also interned with Konnect, a South Korean
               company, and with SRIC at IIT Kharagpur, where I took a
               consultancy platform from build to production.
             </p>
