@@ -1,5 +1,6 @@
 import React from "react";
 import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+import { Link } from "react-scroll";
 import { useTheme } from "../context/ThemeContext";
 import SectionHeader from "./SectionHeader";
 import { useReveal } from "../hooks/useReveal";
@@ -18,19 +19,16 @@ const categories = [
         tagline: "AI Multilingual Interview Coach",
         desc: "A voice-first interview coach that lives in WhatsApp, built for the AI for Bharat Hackathon (AWS). Send a voice note in English, Hindi or Hinglish; it transcribes and evaluates the answer, asks the next question and replies with spoken feedback, all on an event-driven serverless backend.",
         tech: ["AWS Lambda", "EventBridge", "DynamoDB", "Gemini", "WhatsApp API"],
-        img: "/projects/Aira.png",
+        img: "/projects/aira.webp",
         code: GH("Aira"),
         featured: true,
       },
       {
         name: "Meridian",
         tagline: "Pharmaceutical Knowledge Assistant",
-        desc: "Built for the Economic Times AI Hackathon. It ingests manufacturing records as PDF, TXT, CSV or PNG, maps how materials, equipment, operators, SOPs and process steps relate, and answers questions with Gemini grounded in the evidence it retrieved.",
+        desc: "Built for the Economic Times AI Hackathon. It ingests manufacturing records as PDF, TXT, CSV or PNG, maps how materials, equipment, operators, SOPs and process steps relate, and answers questions with Gemini grounded in the evidence it retrieved — 17 documents and 322 chunks so far.",
         tech: ["RAG", "Gemini", "ChromaDB", "Sentence Transformers", "Streamlit"],
-        figures: [
-          { value: "17", label: "documents ingested" },
-          { value: "322", label: "context-aware chunks" },
-        ],
+        img: "/projects/meridian.webp",
         featured: true,
       },
       {
@@ -38,7 +36,7 @@ const categories = [
         tagline: "Live Global Hazard Dashboard",
         desc: "A 3D-globe dashboard tracking earthquakes, wildfires, storms and floods in real time, with AI-generated compound-risk analysis, proximity alerts and a live weather and space-weather feed.",
         tech: ["Three.js", "Real-time Data", "AI Risk Analysis"],
-        img: "/projects/GeoAlert.png",
+        img: "/projects/geoalert.webp",
         code: GH("GeoAlert"),
         demo: "https://geoalert-natural-events-hub.vercel.app/",
       },
@@ -47,7 +45,7 @@ const categories = [
         tagline: "Compliance Assistant for Indian Startups",
         desc: "A RAG-based assistant that answers startup compliance questions with citations pulled from official legal documents — document upload for a private knowledge base and per-company compliance checklists.",
         tech: ["RAG", "LLMs", "Document Ingestion"],
-        img: "/projects/LegalRAG.png",
+        img: "/projects/legalrag.webp",
         code: GH("LegalRAG"),
         demo: "https://legal-rag-tau.vercel.app/",
       },
@@ -56,7 +54,7 @@ const categories = [
         tagline: "Emotion-Aware Text-to-Speech",
         desc: "Detects the emotion behind a line of text — with a confidence score — then modulates the rate, pitch and volume of the generated voice to match it.",
         tech: ["Sentiment Analysis", "TTS"],
-        img: "/projects/Empathy-engine.png",
+        img: "/projects/empathy-engine.webp",
         code: GH("empathy-engine"),
         demo: "https://huggingface.co/spaces/shashankpandya/empathy-engine",
       },
@@ -65,7 +63,7 @@ const categories = [
         tagline: "Autonomous Browser Automation",
         desc: "Give it a goal in plain language and it drives the browser itself — searching, filling out forms, clicking through a task queue — with a live debug view of every step it takes.",
         tech: ["Python", "LLM Agent", "Browser Automation"],
-        img: "/projects/Autonomus AI-Browser-agent.png",
+        img: "/projects/ai-browser-agent.webp",
       },
     ],
   },
@@ -80,7 +78,7 @@ const categories = [
         tagline: "Crypto Portfolio Tracker & Web3 App",
         desc: "Real-time crypto markets, charts and wallet watchlists alongside on-chain ERC-20 transfers and allowances signed through MetaMask. An Alchemy and MongoDB indexer turns contract events into transaction history, with JSON fallbacks so it stays usable when a service fails.",
         tech: ["React", "Express", "ethers.js", "Solidity", "MongoDB"],
-        img: "/projects/cryptofolio.png",
+        img: "/projects/cryptofolio-app.webp",
         code: GH("Crypto_Portfolio"),
         demo: "https://cryptofolio-web3.netlify.app/",
       },
@@ -89,7 +87,7 @@ const categories = [
         tagline: "On-Chain Tip Jar",
         desc: "A decentralized app where supporters send ETH with an on-chain message. The Solidity contract runs on Sepolia testnet, with Hardhat automating compilation, deployment and ABI export straight into the React frontend.",
         tech: ["Solidity", "Hardhat", "Sepolia Testnet"],
-        img: "/projects/Buy Chai.png",
+        img: "/projects/buy-chai.webp",
         code: GH("BuyChai"),
         demo: "https://buy-chai.vercel.app/",
       },
@@ -106,7 +104,7 @@ const categories = [
         tagline: "Graph-Based Settlement Engine",
         desc: "A C++ system that models transactions as a weighted graph and applies a greedy strategy to match top creditors with top debtors, cutting settlement transaction count by roughly 40% while handling cross-bank mismatches through an intermediary fallback.",
         tech: ["C++", "Graph Theory", "STL"],
-        img: "/projects/cpp-project.png",
+        img: "/projects/cash-flow-minimizer.webp",
         code: GH("Cash-Flow-Minimiser"),
         featured: true,
       },
@@ -115,32 +113,34 @@ const categories = [
         tagline: "Multi-Provider API Compatibility Layer",
         desc: "A gateway that lets Claude Code run against any OpenAI-compatible model — LiteLLM bridges Anthropic-format requests to a pooled provider backend, with routing, validation tests and setup guides included.",
         tech: ["LiteLLM", "Node.js", "API Gateway"],
-        img: "/projects/Clude-code-gateway.png",
+        img: "/projects/claude-code-gateway.webp",
         code: GH("claude-code-freellmapi"),
+        demo: "https://shashankpandya.github.io/claude-code-freellmapi/",
       },
       {
         name: "Contact List Manager",
         tagline: "Contact CRUD Application",
         desc: "A contact manager with instant search, grid and list views, CSV import, and inline add/delete — a focused exercise in clean state management for list-heavy UIs.",
         tech: ["React", "CRUD"],
-        img: "/projects/Contact-List-Management.png",
+        img: "/projects/contact-list-manager.webp",
         code: GH("Contact-List-Manager"),
+        demo: "https://contacts-opal.vercel.app/",
       },
       {
         name: "BookStore",
         tagline: "E-Commerce Storefront Concept",
-        desc: "A front-end bookstore with best-seller rails, personalized recommendations, cart and reviews — built to practice component-driven e-commerce layout.",
-        tech: ["React", "E-Commerce UI"],
-        img: "/projects/BookStore.png",
+        desc: "A front-end bookstore with best-seller rails, personalized recommendations, cart and reviews — built from scratch to practice e-commerce layout.",
+        tech: ["HTML", "CSS", "JavaScript"],
+        img: "/projects/bookstore-app.webp",
         code: GH("Web_Task_1.github.io"),
         demo: "https://shashankpandya.github.io/Web_Task_1.github.io/",
       },
       {
         name: "Heaven Restaurant",
         tagline: "Restaurant Landing Site",
-        desc: "A responsive restaurant site with menu browsing, cart and table reservations — an early exercise in responsive layout and component structure.",
-        tech: ["React", "Responsive UI"],
-        img: "/projects/Heaven Restaurant.png",
+        desc: "A responsive restaurant site with menu browsing, cart and table reservations — an early exercise in responsive layout.",
+        tech: ["HTML", "CSS", "JavaScript"],
+        img: "/projects/heaven-restaurant.webp",
         code: GH("Web_Task_2"),
         demo: "https://shashankpandya.github.io/Web_Task_2/",
       },
@@ -149,9 +149,9 @@ const categories = [
 ];
 
 const styles = {
-  "role-ai": { text: "text-role-ai", bar: "bg-role-ai", tagText: "text-role-ai", mark: "mark-ai" },
-  "role-chain": { text: "text-role-chain", bar: "bg-role-chain", tagText: "text-role-chain", mark: "mark-chain" },
-  "role-software": { text: "text-role-software", bar: "bg-role-software", tagText: "text-role-software", mark: "mark-software" },
+  "role-ai": { text: "text-role-ai-deep dark:text-role-ai", bar: "bg-role-ai", mark: "mark-ai" },
+  "role-chain": { text: "text-role-chain-deep dark:text-role-chain", bar: "bg-role-chain", mark: "mark-chain" },
+  "role-software": { text: "text-role-software-deep dark:text-role-software", bar: "bg-role-software", mark: "mark-software" },
 };
 
 const ProjectCard = ({ project, color, isDark }) => {
@@ -169,33 +169,17 @@ const ProjectCard = ({ project, color, isDark }) => {
       <div
         className={`flex-1 flex flex-col ${project.featured ? "md:flex-row" : ""}`}
       >
-        {project.img ? (
-          <div
-            className={`relative overflow-hidden ${project.featured ? "md:w-1/2 aspect-[4/3] md:aspect-auto" : "aspect-[4/3]"}`}
-          >
-            <img
-              src={project.img}
-              alt={`${project.name} screenshot`}
-              className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-            />
-          </div>
-        ) : (
-          <div
-            className={`flex items-center justify-center gap-10 px-6 py-12 ${project.featured ? "md:w-1/2" : "aspect-[4/3]"}
-            ${isDark ? "bg-ink-950/60" : "bg-paper-50"}`}
-          >
-            {project.figures?.map((f) => (
-              <div key={f.label}>
-                <p className={`font-display text-5xl lg:text-6xl font-semibold ${s.text}`}>
-                  {f.value}
-                </p>
-                <p className={`font-mono text-xs mt-2 ${isDark ? "text-paper-100/55" : "text-ink-900/55"}`}>
-                  {f.label}
-                </p>
-              </div>
-            ))}
-          </div>
-        )}
+        <div
+          className={`relative overflow-hidden ${project.featured ? "md:w-1/2 aspect-video" : "aspect-video"}`}
+        >
+          <img
+            src={project.img}
+            alt={`${project.name} screenshot`}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover object-left-top transition-transform duration-500 group-hover:scale-105"
+          />
+        </div>
 
         <div
           className={`p-5 flex flex-col flex-1 ${project.featured ? "md:w-1/2" : ""}`}
@@ -214,7 +198,7 @@ const ProjectCard = ({ project, color, isDark }) => {
             {project.desc}
           </p>
 
-          <p className={`font-mono text-[11px] mt-4 ${s.tagText} opacity-80`}>
+          <p className={`font-mono text-[11px] mt-4 ${s.text}`}>
             {project.tech.join("  ·  ")}
           </p>
 
@@ -306,12 +290,16 @@ const Portfolio = () => {
             return (
               <React.Fragment key={cat.id}>
                 {i > 0 && <span className="mx-3 opacity-40">/</span>}
-                <a
+                <Link
+                  to={`work-${cat.id}`}
                   href={`#work-${cat.id}`}
-                  className={`${s.tagText} hover:underline underline-offset-4 decoration-1`}
+                  smooth
+                  duration={500}
+                  offset={-80}
+                  className={`${s.text} cursor-pointer hover:underline underline-offset-4 decoration-1`}
                 >
                   {cat.name}
-                </a>
+                </Link>
                 <span className="ml-1">({cat.projects.length})</span>
               </React.Fragment>
             );

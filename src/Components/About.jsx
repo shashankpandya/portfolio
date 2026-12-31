@@ -93,7 +93,14 @@ const About = () => {
             </p>
             <p className={`text-lg leading-relaxed ${isDark ? "text-paper-100/80" : "text-ink-900/80"}`}>
               Right now I'm co-founder and technical lead at{" "}
-              <span className={isDark ? "text-role-software" : "text-role-software-deep"}>VoidLoop</span>,
+              <a
+              href="https://voidloop.in/"
+              target="_blank"
+              rel="noreferrer"
+              className={`hover:underline underline-offset-4 ${isDark ? "text-role-software" : "text-role-software-deep"}`}
+            >
+              VoidLoop
+            </a>,
               where we're building Layer0, a 3D product platform with its own
               storefront. In 2026 I also interned with Konnect, a South Korean
               company, and with SRIC at IIT Kharagpur, where I took a

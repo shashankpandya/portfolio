@@ -23,15 +23,15 @@ module.exports = {
         accent: {
           400: '#e88a54',
           500: '#df753a',
-          600: '#c05f29',
+          600: '#ad5222',
         },
         // The three disciplines — used consistently for tags, category
         // labels and skill groups across About and Work
         role: {
           software: '#2fae82',
-          'software-deep': '#1f8f68',
+          'software-deep': '#17734f',
           chain: '#d9a441',
-          'chain-deep': '#a97918',
+          'chain-deep': '#866010',
           ai: '#9b87f5',
           'ai-deep': '#6d54d6',
         },

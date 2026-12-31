@@ -27,7 +27,7 @@ const NavBar = () => {
     >
       <Link to="home" smooth duration={500} className="flex items-center gap-3 cursor-pointer">
         <img
-          src="/profile.jpg"
+          src="/profile.webp"
           alt=""
           className={`w-8 h-8 rounded-full object-cover border ${isDark ? "border-accent-400/60" : "border-accent-600/60"}`}
         />

@@ -46,7 +46,14 @@ const Home = () => {
             ${isDark ? "text-paper-100/60" : "text-ink-900/60"}`}
           >
             Co-founder and technical lead at{" "}
-            <span className={isDark ? "text-role-software" : "text-role-software-deep"}>VoidLoop</span>.
+            <a
+              href="https://voidloop.in/"
+              target="_blank"
+              rel="noreferrer"
+              className={`hover:underline underline-offset-4 ${isDark ? "text-role-software" : "text-role-software-deep"}`}
+            >
+              VoidLoop
+            </a>.
             Blockchain Advisor at{" "}
             <span className={isDark ? "text-role-chain" : "text-role-chain-deep"}>KodeinKGP</span>,
             IIT Kharagpur.
@@ -102,7 +109,7 @@ const Home = () => {
                 ${isDark ? "border-ink-900" : "border-paper-50"}`}
                 style={{ boxShadow: isDark ? "0 0 0 1px rgba(255,255,255,0.08)" : "0 0 0 1px rgba(0,0,0,0.08)" }}
               >
-                <img src="/profile.jpg" alt="Shashank Pandya" className="w-full h-full object-cover" />
+                <img src="/profile.webp" alt="Shashank Pandya" className="w-full h-full object-cover" />
               </div>
             </div>
           </div>

@@ -10,6 +10,7 @@ const roles = [
   {
     title: "Co-Founder & Technical Lead",
     org: "VoidLoop · Layer0",
+    url: "https://voidloop.in/",
     period: "May 2026 — Present",
     color: "role-software",
     summary:
@@ -73,9 +74,9 @@ const barClass = {
 };
 
 const textClass = {
-  "role-chain": "text-role-chain",
-  "role-software": "text-role-software",
-  "role-ai": "text-role-ai",
+  "role-chain": "text-role-chain-deep dark:text-role-chain",
+  "role-software": "text-role-software-deep dark:text-role-software",
+  "role-ai": "text-role-ai-deep dark:text-role-ai",
 };
 
 const achievements = [
@@ -121,7 +122,18 @@ const RoleCard = ({ role, isDark }) => {
         <p
           className={`font-mono text-sm mt-1 ${isDark ? "text-paper-100/60" : "text-ink-900/60"}`}
         >
-          {role.org}
+          {role.url ? (
+            <a
+              href={role.url}
+              target="_blank"
+              rel="noreferrer"
+              className={`underline underline-offset-4 decoration-1 ${isDark ? "hover:text-accent-400" : "hover:text-accent-600"}`}
+            >
+              {role.org}
+            </a>
+          ) : (
+            role.org
+          )}
         </p>
         <p
           className={`text-base mt-3 leading-relaxed max-w-xl ${isDark ? "text-paper-100/80" : "text-ink-900/80"}`}

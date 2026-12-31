@@ -17,6 +17,8 @@ export const ThemeProvider = ({ children }) => {
   });
 
   useEffect(() => {
+    // Keeps the page background, selection colour and `dark:` classes in step
+    document.documentElement.classList.toggle("dark", isDark);
     localStorage.setItem("theme", isDark ? "dark" : "light");
   }, [isDark]);
 
