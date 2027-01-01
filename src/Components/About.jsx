@@ -81,7 +81,7 @@ const About = () => {
       ${isDark ? "bg-ink-950 text-paper-50" : "bg-paper-50 text-ink-950"}`}
     >
       <div className="max-w-screen-lg mx-auto px-4 sm:px-6 py-20">
-        <SectionHeader eyebrow="Get to Know Me" title="About" note="What I do, and where I've done it." />
+        <SectionHeader title="About" note="What I do, and where I've done it." />
 
         <div ref={bioRef} className="reveal grid md:grid-cols-5 gap-12">
           <div className="md:col-span-3 space-y-5">

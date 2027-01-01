@@ -41,15 +41,6 @@ module.exports = {
         body: ['"IBM Plex Sans"', '-apple-system', 'Segoe UI', 'sans-serif'],
         mono: ['"IBM Plex Mono"', '"JetBrains Mono"', 'monospace'],
       },
-      animation: {
-        'float': 'float 5s ease-in-out infinite',
-      },
-      keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-8px)' },
-        },
-      },
     },
   },
   plugins: [],

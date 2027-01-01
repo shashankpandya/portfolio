@@ -2,27 +2,26 @@ import React from "react";
 import { useTheme } from "../context/ThemeContext";
 import { useReveal } from "../hooks/useReveal";
 
-const SectionHeader = ({ eyebrow, title, note }) => {
+const SectionHeader = ({ title, note }) => {
   const { isDark } = useTheme();
   const ref = useReveal();
 
   return (
     <div ref={ref} className="reveal pb-10">
-      <p
-        className={`font-mono text-xs tracking-[0.25em] uppercase mb-3
-        ${isDark ? "text-accent-400" : "text-accent-600"}`}
-      >
-        {eyebrow}
-      </p>
-      <h2
-        className={`font-display text-3xl sm:text-5xl font-semibold tracking-tight
-        ${isDark ? "text-paper-50" : "text-ink-950"}`}
-      >
-        {title}
-      </h2>
-      <div
-        className={`h-px w-16 mt-5 ${isDark ? "bg-accent-400/50" : "bg-accent-600/50"}`}
-      />
+      {/* Title underlined like a dimension on a drawing: measured end to end */}
+      <div className="inline-block">
+        <h2
+          className={`font-display text-3xl sm:text-5xl font-semibold tracking-tight
+          ${isDark ? "text-paper-50" : "text-ink-950"}`}
+        >
+          {title}
+        </h2>
+        <div
+          aria-hidden="true"
+          className={`relative h-2.5 mt-3 border-x before:absolute before:inset-x-0 before:top-1/2 before:border-t
+          ${isDark ? "border-accent-400/70 before:border-accent-400/70" : "border-accent-600/70 before:border-accent-600/70"}`}
+        />
+      </div>
       {note && (
         <p
           className={`mt-4 max-w-xl text-base leading-relaxed

@@ -295,7 +295,6 @@ const Portfolio = () => {
     >
       <div className="max-w-screen-lg mx-auto px-4 sm:px-6 py-20">
         <SectionHeader
-          eyebrow="Selected Work"
           title="Work"
           note="Thirteen builds across the three things I actually spend my time on."
         />

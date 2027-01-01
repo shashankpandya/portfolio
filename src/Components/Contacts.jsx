@@ -22,7 +22,7 @@ const Contacts = () => {
       ${isDark ? "bg-ink-900 text-paper-50" : "bg-paper-100 text-ink-950"}`}
     >
       <div className="max-w-screen-lg mx-auto px-4 sm:px-6 py-20">
-        <SectionHeader eyebrow="Let's Connect" title="Contact" note="Open to internships, collaborations and interesting problems." />
+        <SectionHeader title="Contact" note="Open to internships, collaborations and interesting problems." />
 
         <div className="grid md:grid-cols-5 gap-12">
           <div className="md:col-span-2 space-y-4">

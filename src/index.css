@@ -2,8 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
-
 * {
   margin: 0;
   padding: 0;
@@ -57,10 +55,6 @@ body {
   outline-offset: 2px;
 }
 
-.animate-float {
-  animation: float 5s ease-in-out infinite;
-}
-
 /* Hand-marked highlighter strokes, used instead of boxed badges/pills to
    pick out the three disciplines wherever they show up in running text.
    background-position: 0 100% bottom-aligns the (shorter) gradient tile
@@ -80,9 +74,13 @@ body {
 .mark-chain { background-image: linear-gradient(120deg, rgba(217, 164, 65, 0.38), rgba(217, 164, 65, 0.38)); }
 .mark-ai { background-image: linear-gradient(120deg, rgba(155, 135, 245, 0.38), rgba(155, 135, 245, 0.38)); }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+/* Leader lines on the hero figure draw themselves once on load */
+.leader {
+  stroke-dasharray: 1;
+  animation: draw 0.9s ease-out 0.2s backwards;
+}
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
 }
 
 /* Scroll-reveal utility, toggled by IntersectionObserver in JS.

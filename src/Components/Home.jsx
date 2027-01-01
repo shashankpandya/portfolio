@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-scroll";
 import { useTheme } from "../context/ThemeContext";
+import PortraitFigure from "./PortraitFigure";
 
 const Home = () => {
   const { isDark } = useTheme();
@@ -11,12 +12,6 @@ const Home = () => {
       className={`relative w-full min-h-screen pt-16 overflow-hidden transition-colors duration-500
       ${isDark ? "bg-ink-950" : "bg-paper-50"}`}
     >
-      <div
-        className="absolute right-0 top-1/4 w-[36rem] h-[36rem] rounded-full blur-3xl opacity-[0.15] pointer-events-none"
-        style={{ background: "radial-gradient(circle, #9b87f5, transparent 70%)" }}
-        aria-hidden="true"
-      />
-
       <div className="relative max-w-screen-lg mx-auto px-4 sm:px-6 flex flex-col-reverse md:flex-row items-center gap-8 md:gap-10 min-h-[calc(100vh-4rem)] py-10 md:py-16">
         <div className="flex-1 flex flex-col justify-center">
           <h1
@@ -45,6 +40,7 @@ const Home = () => {
             className={`font-body text-base mt-3 max-w-md leading-relaxed
             ${isDark ? "text-paper-100/60" : "text-ink-900/60"}`}
           >
+            I study civil engineering at IIT Kharagpur and build software.
             Co-founder and technical lead at{" "}
             <a
               href="https://voidloop.in/"
@@ -55,8 +51,7 @@ const Home = () => {
               VoidLoop
             </a>.
             Blockchain Advisor at{" "}
-            <span className={isDark ? "text-role-chain" : "text-role-chain-deep"}>KodeinKGP</span>,
-            IIT Kharagpur.
+            <span className={isDark ? "text-role-chain" : "text-role-chain-deep"}>KodeinKGP</span>.
           </p>
 
           <p
@@ -113,31 +108,8 @@ const Home = () => {
           </div>
         </div>
 
-        <div className="flex-1 flex flex-col items-center gap-5 w-full">
-          <div className="relative w-40 h-40 sm:w-56 sm:h-56 md:w-72 md:h-72 lg:w-80 lg:h-80">
-            <div
-              className="absolute -inset-6 rounded-full blur-2xl opacity-20 pointer-events-none"
-              style={{ background: "radial-gradient(circle, #9b87f5, transparent 70%)" }}
-              aria-hidden="true"
-            />
-            <div className="relative w-full h-full animate-float">
-              <div
-                className={`w-full h-full rounded-full overflow-hidden border-4
-                ${isDark ? "border-ink-900" : "border-paper-50"}`}
-                style={{ boxShadow: isDark ? "0 0 0 1px rgba(255,255,255,0.08)" : "0 0 0 1px rgba(0,0,0,0.08)" }}
-              >
-                <img src="/profile.webp" alt="Shashank Pandya" className="w-full h-full object-cover" />
-              </div>
-            </div>
-          </div>
-
-          <p className={`font-mono text-xs flex items-center gap-2 ${isDark ? "text-paper-100/55" : "text-ink-900/55"}`}>
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-role-software opacity-60" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-role-software" />
-            </span>
-            open to work
-          </p>
+        <div className="flex-1 flex justify-center w-full">
+          <PortraitFigure />
         </div>
       </div>
     </div>
